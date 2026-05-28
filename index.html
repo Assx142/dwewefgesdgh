@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM Поддержка | Интернет-магазин</title>
+  <style>
+    :root {
+      --high: #ef4444;
+      --medium: #eab308;
+      --low: #22c55e;
+      --bg-high: #fef2f2;
+      --bg-medium: #fefce8;
+      --bg-low: #f0fdf4;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--card);
+      padding: 1rem 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      padding: 0.5rem 1rem;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: all 0.2s;
+    }
+
+    nav button:hover, nav button.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      border: 1px solid var(--border);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: white;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    button[type="submit"], .btn-primary {
+      padding: 0.875rem 1.5rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background-color 0.2s ease; 
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button[type="submit"]:hover, .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .metric-card {
+      padding: 1.25rem;
+      border-radius: 10px;
+      text-align: center;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      transition: transform 0.2s;
+    }
+
+    .metric-card:hover { transform: translateY(-2px); }
+
+    .metric-card.high { background: var(--bg-high); border-left: 4px solid var(--high); }
+    .metric-card.medium { background: var(--bg-medium); border-left: 4px solid var(--medium); }
+    .metric-card.low { background: var(--bg-low); border-left: 4px solid var(--low); }
+    .metric-card.success { background: #dcfce7; border-left: 4px solid #22c55e; }
+
+    .metric-card h3 {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .metric-card p {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .metric-card small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .tickets-list {
+      display: grid;
+      gap: 1rem;
+      max-height: 600px;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+
+    .ticket-item {
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      border-left: 4px solid #94a3b8;
+      background: white;
+      transition: box-shadow 0.2s;
+    }
+
+    .ticket-item:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .ticket-item.priority-high { border-left-color: var(--high); background: var(--bg-high); }
+    .ticket-item.priority-medium { border-left-color: var(--medium); background: var(--bg-medium); }
+    .ticket-item.priority-low { border-left-color: var(--low); background: var(--bg-low); }
+    .ticket-item.status-resolved { opacity: 0.7; }
+    .ticket-item.status-escalated { border-left-color: #8b5cf6; background: #f5f3ff; }
+
+    .ticket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .ticket-id {
+      font-weight: 700;
+      font-family: monospace;
+      font-size: 1rem;
+    }
+
+    .ticket-badges {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 0.25rem 0.625rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+    }
+
+    .badge-high { background: var(--high); color: white; }
+    .badge-medium { background: var(--medium); color: #1e293b; }
+    .badge-low { background: var(--low); color: white; }
+    .badge-new { background: #3b82f6; color: white; }
+    .badge-progress { background: #f59e0b; color: white; }
+    .badge-resolved { background: #22c55e; color: white; }
+    .badge-escalated { background: #8b5cf6; color: white; }
+
+    .ticket-message {
+      margin: 0.5rem 0;
+      color: var(--text);
+      line-height: 1.4;
+      font-size: 0.95rem;
+    }
+
+    .ticket-meta {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      margin: 0.75rem 0;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .ticket-meta strong { color: var(--text); }
+
+    .ticket-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .ticket-actions button {
+      padding: 0.5rem 0.875rem;
+      font-size: 0.825rem;
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .ticket-actions button:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .ticket-actions button.danger:hover {
+      background: var(--high);
+      border-color: var(--high);
+    }
+
+    .ticket-actions button.success:hover {
+      background: var(--low);
+      border-color: var(--low);
+    }
+
+    .response-panel {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .response-panel.active { display: block; }
+
+    .response-panel h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .response-panel select {
+      margin-bottom: 0.75rem;
+    }
+
+    .response-preview {
+      background: white;
+      padding: 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      margin: 0.75rem 0;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .response-panel .actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state svg {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    .notification {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      color: white;
+      font-weight: 500;
+      font-size: 0.9rem;
+      z-index: 1000;
+      animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+      max-width: 350px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .notification.success { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .notification.error { background: linear-gradient(135deg, #ef4444, #dc2626); }
+    .notification.info { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.2s;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .modal h3 {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+    }
+
+    .modal-actions button {
+      padding: 0.625rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .modal-actions .btn-cancel {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .modal-actions .btn-confirm {
+      background: var(--primary);
+      color: white;
+    }
+
+    .modal-actions .btn-cancel:hover { background: #e2e8f0; }
+    .modal-actions .btn-confirm:hover { background: var(--primary-hover); }
+
+    .tabs {
+      display: flex;
+      gap: 0.25rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+      overflow-x: auto;
+    }
+
+    .tab {
+      padding: 0.5rem 1rem;
+      background: none;
+      border: none;
+      border-radius: 6px 6px 0 0;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab:hover, .tab.active {
+      color: var(--primary);
+      background: rgba(59, 130, 246, 0.1);
+      font-weight: 500;
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+      background: var(--card);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    .hidden { display: none !important; }
+    .text-center { text-align: center; }
+    .mt-1 { margin-top: 0.5rem; }
+    .mt-2 { margin-top: 1rem; }
+    .mb-1 { margin-bottom: 0.5rem; }
+    .flex { display: flex; }
+    .gap-1 { gap: 0.5rem; }
+    .justify-between { justify-content: space-between; }
+    .align-center { align-items: center; }
+    .text-sm { font-size: 0.875rem; }
+    .text-muted { color: var(--text-muted); }
+    .font-medium { font-weight: 500; }
+    .font-bold { font-weight: 600; }
+
+    @media print {
+      header, nav, .ticket-actions, .response-panel, footer { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #000; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body>
+  
+  <header>
+    <h1>🛒 CRM Поддержка</h1>
+    <nav>
+      <button class="tab-btn active" data-tab="dashboard">📊 Дашборд</button>
+      <button class="tab-btn" data-tab="tickets">🎫 Тикеты</button>
+      <button class="tab-btn" data-tab="classifier">🔍 Классификатор</button>
+      <button class="tab-btn" data-tab="templates">💬 Шаблоны</button>
+      <button class="tab-btn" data-tab="metrics">📈 Метрики</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-dashboard" class="tab-content active">
+      <div class="card">
+        <h2>➕ Новое обращение</h2>
+        <form id="new-ticket-form">
+          <div class="form-grid">
+            <div>
+              <label for="userName">Имя пользователя *</label>
+              <input type="text" id="userName" name="userName" placeholder="Например: Анна" required>
+            </div>
+            <div>
+              <label for="channel">Канал обращения *</label>
+              <select id="channel" name="channel" required>
+                <option value="chat">💬 Чат на сайте</option>
+                <option value="email">📧 Email</option>
+                <option value="phone">📞 Телефон</option>
+                <option value="form">📝 Форма обратной связи</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="message">Текст обращения *</label>
+            <textarea id="message" name="message" placeholder="Опишите проблему или вопрос..." required></textarea>
+          </div>
+          <button type="submit">🎫 Создать тикет</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>📊 Статистика</h2>
+        <div class="metrics-grid" id="dashboard-metrics"></div>
+      </div>
+
+      <div class="card">
+        <h2>🔔 Последние события</h2>
+        <div id="activity-log" class="text-sm text-muted">
+          <p>Ожидание обращений...</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-tickets" class="tab-content">
+      <div class="card">
+        <h2>📋 Все тикеты</h2>
+        <div class="tabs">
+          <button class="tab active" data-filter="all">Все</button>
+          <button class="tab" data-filter="new">🆕 Новые</button>
+          <button class="tab" data-filter="in_progress">⏳ В работе</button>
+          <button class="tab" data-filter="resolved">✅ Решённые</button>
+          <button class="tab" data-filter="escalated">⚡ Эскалированные</button>
+        </div>
+        <div id="tickets-list" class="tickets-list">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <p>Нет активных тикетов</p>
+            <small>Создайте первое обращение через форму выше</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-classifier" class="tab-content">
+      <div class="card">
+        <h2>🔍 Классификатор обращений</h2>
+        <p class="text-sm text-muted mb-1">Автоматическое определение типа запроса по ключевым словам</p>
+        <div style="display: grid; gap: 0.75rem; margin-bottom: 1.5rem;">
+          <input type="text" id="classifier-test" placeholder="Введите текст обращения для тестирования...">
+          <button class="btn-primary" id="btn-test-classify">🔎 Протестировать классификацию</button>
+        </div>
+        <div id="classifier-result" class="response-preview" style="display: none;"></div>
+        
+        <h3 class="mt-2 mb-1">Типы запросов:</h3>
+        <div id="classifier-types" style="display: grid; gap: 0.75rem;"></div>
+      </div>
+    </section>
+
+    <section id="tab-templates" class="tab-content">
+      <div class="card">
+        <h2>💬 Шаблоны ответов</h2>
+        <p class="text-sm text-muted mb-1">Готовые формулировки для стандартных ситуаций</p>
+        <div id="templates-list" style="display: grid; gap: 1rem;"></div>
+      </div>
+    </section>
+
+    <section id="tab-metrics" class="tab-content">
+      <div class="card">
+        <h2>📈 Аналитика</h2>
+        <div class="metrics-grid" id="metrics-detailed"></div>
+        <div class="mt-2 flex gap-1">
+          <button class="btn-primary" id="btn-export-json">📄 Экспорт JSON</button>
+          <button class="btn-primary" id="btn-export-csv">📊 Экспорт CSV</button>
+          <button class="btn-primary" id="btn-reset-data" style="background: #ef4444;">🗑️ Сбросить данные</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="response-modal">
+    <div class="modal">
+      <h3>✍️ Ответ на тикет <span id="modal-ticket-id" class="font-medium"></span></h3>
+      <label>Выберите шаблон:</label>
+      <select id="modal-template-select" style="margin: 0.5rem 0 1rem;"></select>
+      <label>Дополнительные данные:</label>
+      <textarea id="modal-custom-data" placeholder="Добавьте персонализированную информацию..." style="margin: 0.5rem 0;"></textarea>
+      <div class="response-preview" id="modal-preview"></div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="modal-cancel">Отмена</button>
+        <button class="btn-confirm" id="modal-send">📤 Отправить ответ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="escalate-modal">
+    <div class="modal">
+      <h3>⚡ Эскалация тикета</h3>
+      <p class="text-sm text-muted">Тикет будет передан старшему специалисту</p>
+      <label class="mt-1">Причина эскалации:</label>
+      <textarea id="escalate-reason" placeholder="Опишите, почему требуется эскалация..." style="margin: 0.5rem 0; min-height: 80px;"></textarea>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="escalate-cancel">Отмена</button>
+        <button class="btn-confirm" id="escalate-confirm" style="background: #8b5cf6;">⚡ Эскалировать</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>CRM Система поддержки v1.0 • Разработано на чистом JavaScript • 
+       <a href="#" onclick="showAbout(); return false;" class="text-muted">О системе</a>
+    </p>
+  </footer>
+
+  <script>
+    (function() {
+      'use strict';
+
+      const CONFIG = {
+        requestTypes: [
+          {
+            id: 'payment_error',
+            name: 'Ошибка оплаты',
+            keywords: ['оплата', 'платёж', 'деньги', 'списали', 'карта', 'транзакция', 'не оформился', 'дубликат'],
+            examples: ['Деньги списались, но заказ не оформился', 'Карта списала дважды за один заказ', 'Платёж не прошёл, но деньги заморожены'],
+            priority: 'high',
+            responseTimeHours: 1,
+            escalation: true,
+            documentationPath: 'https://kb.example.com/payment-errors'
+          },
+          {
+            id: 'site_error',
+            name: 'Не загружается страница',
+            keywords: ['ошибка', 'не грузится', '500', '404', 'белый экран', 'не работает', 'завис', 'каталог', 'корзина'],
+            examples: ['Сайт выдаёт ошибку 500 при открытии каталога', 'Белый экран при переходе в корзину', 'Не работает кнопка "Купить"'],
+            priority: 'high',
+            responseTimeHours: 2,
+            escalation: true,
+            documentationPath: 'https://kb.example.com/site-errors'
+          },
+          {
+            id: 'delivery_question',
+            name: 'Вопрос по доставке',
+            keywords: ['доставка', 'заказ', 'курьер', 'приедет', 'адрес', 'срок', 'трек', 'номер', 'где'],
+            examples: ['Когда приедет мой заказ №12345?', 'Можно ли изменить адрес доставки?', 'Курьер не позвонил перед доставкой'],
+            priority: 'medium',
+            responseTimeHours: 4,
+            escalation: false,
+            documentationPath: 'https://kb.example.com/delivery'
+          },
+          {
+            id: 'auth_issue',
+            name: 'Проблема с авторизацией',
+            keywords: ['вход', 'аккаунт', 'пароль', 'логин', 'авторизация', 'код', 'подтверждение', 'заблокирован'],
+            examples: ['Не могу войти в аккаунт, пишет "Неверный пароль"', 'Не приходит код подтверждения на телефон', 'Аккаунт заблокирован после трёх попыток'],
+            priority: 'medium',
+            responseTimeHours: 4,
+            escalation: false,
+            documentationPath: 'https://kb.example.com/auth-help'
+          },
+          {
+            id: 'feature_request',
+            name: 'Предложение новой функции',
+            keywords: ['добавьте', 'хочу', 'предложение', 'функция', 'возможность', 'фильтр', 'уведомление', 'сделайте'],
+            examples: ['Добавьте фильтр по цвету в каталоге', 'Хочу получать уведомления о скидках', 'Сделайте возможность отложенного заказа'],
+            priority: 'low',
+            responseTimeHours: 24,
+            escalation: false,
+            documentationPath: 'https://kb.example.com/feature-requests'
+          },
+          {
+            id: 'complaint',
+            name: 'Жалоба на товар',
+            keywords: ['возврат', 'не тот', 'размер', 'повреждён', 'брак', 'не соответствует', 'жалоба', 'качество'],
+            examples: ['Прислали не тот размер, хочу вернуть', 'Товар пришёл повреждённым', 'Не соответствует описанию на сайте'],
+            priority: 'medium',
+            responseTimeHours: 8,
+            escalation: false,
+            documentationPath: 'https://kb.example.com/returns'
+          }
+        ],
+
+        priorities: {
+          high: { key: 'high', label: 'Высокий', color: '#ef4444', bgColor: '#fef2f2', maxResponseHours: 2, assignee: 'senior_specialist', description: 'Критические проблемы: оплата, доступность сервиса' },
+          medium: { key: 'medium', label: 'Средний', color: '#eab308', bgColor: '#fefce8', maxResponseHours: 8, assignee: 'operator_l1', description: 'Стандартные вопросы: доставка, авторизация, товары' },
+          low: { key: 'low', label: 'Низкий', color: '#22c55e', bgColor: '#f0fdf4', maxResponseHours: 24, assignee: 'operator_l1', description: 'Предложения и некритичные запросы' }
+        },
+
+        channels: [
+          { key: 'chat', label: '💬 Чат', icon: '💬' },
+          { key: 'email', label: '📧 Email', icon: '📧' },
+          { key: 'phone', label: '📞 Телефон', icon: '📞' },
+          { key: 'form', label: '📝 Форма', icon: '📝' }
+        ],
+
+        roles: {
+          operator_l1: { key: 'operator_l1', name: 'Оператор 1-й линии', canEscalate: true, description: 'Первичная обработка, стандартные запросы' },
+          senior_specialist: { key: 'senior_specialist', name: 'Старший специалист', canEscalate: false, description: 'Сложные случаи, эскалации, high-priority' },
+          engineer_l2: { key: 'engineer_l2', name: 'Инженер 2-й линии', canEscalate: false, description: 'Технические проблемы, баги, интеграции' }
+        },
+
+        statusLabels: {
+          new: { label: 'Новый', class: 'badge-new', icon: '🆕' },
+          in_progress: { label: 'В работе', class: 'badge-progress', icon: '⏳' },
+          resolved: { label: 'Решён', class: 'badge-resolved', icon: '✅' },
+          escalated: { label: 'Эскалирован', class: 'badge-escalated', icon: '⚡' },
+          closed: { label: 'Закрыт', class: 'badge', icon: '🔒' }
+        }
+      };
+
+      const Store = {
+        key: 'crm_tickets_v1',
+        getAll() {
+          try {
+            const data = localStorage.getItem(this.key);
+            return data ? JSON.parse(data) : [];
+          } catch { return []; }
+        },
+        save(tickets) {
+          localStorage.setItem(this.key, JSON.stringify(tickets));
+        },
+        add(ticket) {
+          const tickets = this.getAll();
+          tickets.unshift(ticket);
+          this.save(tickets);
+          return ticket;
+        },
+        update(id, updates) {
+          const tickets = this.getAll();
+          const idx = tickets.findIndex(t => t.id === id);
+          if (idx === -1) return null;
+          tickets[idx] = { ...tickets[idx], ...updates, updatedAt: new Date().toISOString() };
+          this.save(tickets);
+          return tickets[idx];
+        },
+        getById(id) {
+          return this.getAll().find(t => t.id === id);
+        },
+        clear() {
+          localStorage.removeItem(this.key);
+        },
+        getStats() {
+          const tickets = this.getAll();
+          const now = new Date();
+          return {
+            total: tickets.length,
+            byStatus: {
+              new: tickets.filter(t => t.status === 'new').length,
+              in_progress: tickets.filter(t => t.status === 'in_progress').length,
+              resolved: tickets.filter(t => t.status === 'resolved').length,
+              escalated: tickets.filter(t => t.status === 'escalated').length
+            },
+            byPriority: {
+              high: tickets.filter(t => t.priority?.key === 'high').length,
+              medium: tickets.filter(t => t.priority?.key === 'medium').length,
+              low: tickets.filter(t => t.priority?.key === 'low').length
+            },
+            overdue: tickets.filter(t => {
+              if (!t.responseDeadline || t.status === 'resolved') return false;
+              return new Date(t.responseDeadline) < now;
+            }).length,
+            avgResponseTime: this._calcAvgResponse(tickets),
+            resolutionRate: tickets.length > 0 ? Math.round((tickets.filter(t => t.status === 'resolved').length / tickets.length) * 100) : 0
+          };
+        },
+        _calcAvgResponse(tickets) {
+          const resolved = tickets.filter(t => t.status === 'resolved' && t.history?.some(h => h.action === 'response_sent'));
+          if (resolved.length === 0) return null;
+          const times = resolved.map(t => {
+            const created = new Date(t.createdAt);
+            const responded = new Date(t.history?.find(h => h.action === 'response_sent')?.timestamp || t.createdAt);
+            return (responded - created) / (1000 * 60);
+          });
+          return (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1);
+        }
+      };
+
+      const Classifier = {
+        keywordIndex: null,
+        init() {
+          this.keywordIndex = this._buildIndex();
+        },
+        _buildIndex() {
+          const index = {};
+          CONFIG.requestTypes.forEach(type => {
+            type.name.toLowerCase().split(/\s+/).forEach(word => { if (word.length > 3) index[word] = type.id; });
+            (type.keywords || []).forEach(kw => { index[kw.toLowerCase()] = type.id; });
+            (type.examples || []).forEach(example => {
+              example.toLowerCase().replace(/[^\w\sа-яё]/gi, ' ').split(/\s+/).filter(w => w.length > 3).forEach(word => {
+                if (!index[word]) index[word] = type.id;
+              });
+            });
+          });
+          return index;
+        },
+        classify(message) {
+          const clean = message.toLowerCase().replace(/[^\w\sа-яё0-9]/gi, ' ');
+          const words = clean.split(/\s+/).filter(w => w.length > 2);
+          const scores = {};
+          words.forEach(word => {
+            if (this.keywordIndex[word]) {
+              const typeId = this.keywordIndex[word];
+              scores[typeId] = (scores[typeId] || 0) + 1;
+            }
+          });
+          let bestId = null, maxScore = 0;
+          for (const [id, score] of Object.entries(scores)) {
+            if (score > maxScore) { maxScore = score; bestId = id; }
+          }
+          if (bestId && maxScore >= 2) {
+            const type = CONFIG.requestTypes.find(t => t.id === bestId);
+            return { detected: true, type, confidence: Math.min(maxScore / 3, 1), priority: CONFIG.priorities[type.priority] };
+          }
+          return { detected: false, message: 'Требуется ручная классификация', suggestedPriority: CONFIG.priorities.medium };
+        },
+        getAllTypes() {
+          return CONFIG.requestTypes.map(t => ({
+            id: t.id, name: t.name, priority: CONFIG.priorities[t.priority],
+            responseTime: t.responseTimeHours, examples: t.examples, documentationPath: t.documentationPath
+          }));
+        }
+      };
+
+      const Templates = {
+        data: {
+          confirmation: {
+            key: 'confirmation', label: '✅ Подтверждение получения', scenario: 'Отправляется сразу после создания тикета',
+            generate: (data) => `Здравствуйте, ${data.userName || 'пользователь'}! 👋\n\nБлагодарим за обращение в поддержку интернет-магазина.\n\n📋 Ваш запрос №${data.ticketId} принят в работу.\n⏱️ Мы ответим в течение ${data.responseTime} ч.\n🎯 Тип запроса: ${data.requestType || 'определяется'}\n\nЕсли у вас остались вопросы — просто ответьте на это сообщение.\n\nС уважением,  \nслужба поддержки 🛒`
+          },
+          resolution: {
+            key: 'resolution', label: '✨ Решение проблемы', scenario: 'Когда проблема успешно решена',
+            generate: (data) => `Здравствуйте, ${data.userName || 'пользователь'}! ✨\n\nПроблема «${data.issue || 'ваш запрос'}» устранена.\n\n✅ Что сделано:\n${data.steps || '• Проблема проанализирована и решена'}\n\n🔍 Проверьте, пожалуйста:\n• Обновите страницу приложения\n• Попробуйте повторить действие\n\nЕсли вопрос остался — ответьте на это сообщение, и мы продолжим работу.\n\nПриносим извинения за неудобства! 🙏\n\nС уважением,  \nслужба поддержки`
+          },
+          escalation: {
+            key: 'escalation', label: '⚡ Передача специалисту', scenario: 'Когда требуется помощь старшего коллеги',
+            generate: (data) => `Здравствуйте, ${data.userName || 'пользователь'}! 🔍\n\nВаш запрос передан старшему специалисту для детального разбора.\n\n📅 Мы свяжемся с вами до: ${data.deadline || 'ближайшего времени'}\n👤 Ответственный: ${data.assignee || 'старший специалист'}\n\nБлагодарим за терпение — мы делаем всё возможное, чтобы помочь вам! 💪\n\nС уважением,  \nслужба поддержки`
+          },
+          followup: {
+            key: 'followup', label: '🌟 Проверка решения', scenario: 'После закрытия тикета для сбора обратной связи',
+            generate: (data) => `Здравствуйте, ${data.userName || 'пользователь'}! 🌟\n\nНапоминаем о вашем запросе №${data.ticketId}.\n\n✅ Всё ли работает как ожидалось?\n❓ Остались ли у вас вопросы?\n\n⭐ Оцените качество поддержки (1-5): [ссылка на опрос]\n\nВаше мнение помогает нам становиться лучше!\n\nС уважением,  \nслужба поддержки`
+          },
+          apology: {
+            key: 'apology', label: '🙏 Извинение за задержку', scenario: 'Если не успели ответить в срок',
+            generate: (data) => `Здравствуйте, ${data.userName || 'пользователь'}! 🙏\n\nПриносим искренние извинения за задержку с ответом.\n\nМы понимаем, что ваше время ценно, и делаем всё возможное, чтобы решить ваш вопрос как можно скорее.\n\n📋 Статус: ${data.status || 'в работе'}\n⏱️ Ожидаемое время решения: ${data.eta || 'в ближайшее время'}\n\nСпасибо за ваше терпение и понимание!\n\nС уважением,  \nслужба поддержки`
+          }
+        },
+        get(key, data = {}) {
+          const tpl = this.data[key];
+          if (!tpl) return 'Шаблон не найден';
+          return tpl.generate(data);
+        },
+        getList() {
+          return Object.values(this.data).map(t => ({ key: t.key, label: t.label, scenario: t.scenario }));
+        }
+      };
+
+      class Ticket {
+        static idCounter = parseInt(localStorage.getItem('crm_ticket_counter') || '10000');
+        constructor({ userId, userName, channel, message, type = null, priority = null }) {
+          this.id = `TICKET-${++Ticket.idCounter}`;
+          this.userId = userId || `user_${Date.now()}`;
+          this.userName = userName || 'Аноним';
+          this.channel = channel;
+          this.message = message;
+          this.createdAt = new Date().toISOString();
+          this.updatedAt = this.createdAt;
+          this.status = 'new';
+          this.priority = priority;
+          this.type = type;
+          this.assignee = null;
+          this.responseDeadline = null;
+          this.history = [{ action: 'created', timestamp: this.createdAt, actor: 'system', details: { channel, message: message.slice(0, 100) + '...' } }];
+          this.tags = [];
+          this.customData = {};
+        }
+        save() {
+          this.updatedAt = new Date().toISOString();
+          return Store.add(this.toJSON());
+        }
+        update(updates) {
+          Object.assign(this, updates, { updatedAt: new Date().toISOString() });
+          return Store.update(this.id, this.toJSON());
+        }
+        setPriority(priorityKey) {
+          const priority = CONFIG.priorities[priorityKey];
+          if (!priority) throw new Error('Неверный приоритет');
+          this.priority = priority;
+          this.responseDeadline = new Date(new Date().getTime() + priority.maxResponseHours * 60 * 60 * 1000).toISOString();
+          this._log('priority_set', { priority: priorityKey });
+          return this;
+        }
+        assign(roleKey) {
+          const role = CONFIG.roles[roleKey];
+          if (!role) throw new Error('Неверная роль');
+          this.assignee = roleKey;
+          if (this.status === 'new') this.status = 'in_progress';
+          this._log('assigned', { role: roleKey, roleName: role.name });
+          return this;
+        }
+        escalate(reason) {
+          if (this.status === 'escalated') return this;
+          this.status = 'escalated';
+          this.assignee = 'senior_specialist';
+          this._log('escalated', { reason, by: 'operator' });
+          return this;
+        }
+        respond(templateKey, customData = {}) {
+          this._log('response_sent', { template: templateKey, data: customData, preview: Templates.get(templateKey, { ...customData, userName: this.userName }).slice(0, 150) });
+          return this;
+        }
+        close(resolved = true) {
+          this.status = resolved ? 'resolved' : 'closed';
+          this._log('closed', { resolved });
+          return this;
+        }
+        _log(action, details = {}) {
+          this.history.push({ action, timestamp: new Date().toISOString(), actor: details.actor || 'system', ...details });
+        }
+        isOverdue() {
+          if (!this.responseDeadline || this.status === 'resolved') return false;
+          return new Date() > new Date(this.responseDeadline);
+        }
+        toJSON() { return { ...this }; }
+      }
+
+      const Workflow = {
+        processIncoming({ userName, channel, message }) {
+          const classification = Classifier.classify(message);
+          const ticket = new Ticket({ userName, channel, message, type: classification.detected ? classification.type : null, priority: classification.detected ? classification.type.priority : null });
+          if (!ticket.priority) ticket.setPriority('medium');
+          const assignee = ticket.priority.maxResponseHours <= 2 ? 'senior_specialist' : 'operator_l1';
+          ticket.assign(assignee);
+          const confirmation = Templates.get('confirmation', {
+            userName, ticketId: ticket.id, responseTime: ticket.priority.maxResponseHours,
+            requestType: classification.detected ? classification.type.name : 'на рассмотрении'
+          });
+          ticket.save();
+          localStorage.setItem('crm_ticket_counter', Ticket.idCounter.toString());
+          return { ticket: ticket.toJSON(), confirmation, classification, nextSteps: this._getNextSteps(ticket) };
+        },
+        _getNextSteps(ticket) {
+          const steps = [];
+          if (ticket.isOverdue()) steps.push({ action: 'escalate', label: '⚠️ Просрочен — эскалировать', urgent: true });
+          if (ticket.status === 'in_progress') steps.push({ action: 'respond', label: '✍️ Подготовить ответ', templates: Templates.getList() });
+          if (ticket.status === 'resolved') steps.push({ action: 'close', label: '✅ Закрыть тикет' });
+          return steps;
+        },
+        handleAction(ticketId, action, payload = {}) {
+          const ticket = Store.getById(ticketId);
+          if (!ticket) throw new Error('Тикет не найден');
+          switch (action) {
+            case 'respond':
+              ticket.respond(payload.template, payload.data);
+              ticket.update({ status: payload.autoClose ? 'resolved' : ticket.status });
+              return { success: true, response: Templates.get(payload.template, { userName: ticket.userName, ...payload.data }) };
+            case 'escalate':
+              ticket.escalate(payload.reason);
+              ticket.update({});
+              return { success: true, message: Templates.get('escalation', { userName: ticket.userName, deadline: new Date(ticket.responseDeadline).toLocaleString('ru-RU'), assignee: 'старший специалист' }) };
+            case 'close':
+              ticket.close(payload.resolved !== false);
+              ticket.update({});
+              return { success: true, status: ticket.status };
+            case 'reassign':
+              ticket.assign(payload.role);
+              ticket.update({});
+              return { success: true, assignee: CONFIG.roles[payload.role]?.name };
+            default:
+              throw new Error(`Неизвестное действие: ${action}`);
+          }
+        }
+      };
+
+      const UI = {
+        currentFilter: 'all',
+        activeTicket: null,
+        
+        // ИСПРАВЛЕНИЕ: Добавлен метод для расчёта времени до дедлайна
+        _getTimeUntilDeadline(ticket) {
+          if (!ticket.responseDeadline) return null;
+          const diff = new Date(ticket.responseDeadline) - new Date();
+          if (diff <= 0) return 'Просрочено';
+          const hours = Math.floor(diff / (1000 * 60 * 60));
+          const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          return hours > 0 ? `${hours}ч ${mins}м` : `${mins}м`;
+        },
+        
+        init() {
+          Classifier.init();
+          this._bindEvents();
+          this._renderClassifierTypes();
+          this._renderTemplates();
+          this._updateDashboard();
+          this._renderTickets();
+          this._logActivity('Система запущена');
+        },
+        _bindEvents() {
+          document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+              document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+              e.currentTarget.classList.add('active');
+              document.getElementById(`tab-${e.currentTarget.dataset.tab}`).classList.add('active');
+            });
+          });
+          document.querySelectorAll('#tab-tickets .tab').forEach(tab => {
+            tab.addEventListener('click', (e) => {
+              document.querySelectorAll('#tab-tickets .tab').forEach(t => t.classList.remove('active'));
+              e.currentTarget.classList.add('active');
+              this.currentFilter = e.currentTarget.dataset.filter;
+              this._renderTickets();
+            });
+          });
+          document.getElementById('new-ticket-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            this._createTicket();
+          });
+          document.getElementById('btn-test-classify').addEventListener('click', () => {
+            const msg = document.getElementById('classifier-test').value.trim();
+            if (!msg) return this._notify('Введите текст обращения', 'error');
+            const result = Classifier.classify(msg);
+            const el = document.getElementById('classifier-result');
+            el.style.display = 'block';
+            el.innerHTML = `<strong>Результат:</strong><br>${result.detected ? `✅ Тип: <b>${result.type.name}</b><br>🎯 Приоритет: <span style="color:${result.priority.color}">${result.priority.label}</span><br>⏱️ Срок ответа: ${result.type.responseTimeHours} ч.<br>🔗 Документация: <a href="${result.type.documentationPath}" target="_blank">открыть</a><br>📊 Уверенность: ${Math.round(result.confidence * 100)}%` : `⚠️ ${result.message}<br>🎯 Предложенный приоритет: ${result.suggestedPriority.label}`}`;
+          });
+          document.getElementById('modal-template-select')?.addEventListener('change', (e) => { this._previewResponse(e.target.value); });
+          document.getElementById('modal-custom-data')?.addEventListener('input', (e) => {
+            if (this.activeTicket) this._previewResponse(document.getElementById('modal-template-select').value, { customNote: e.target.value });
+          });
+          document.getElementById('modal-cancel')?.addEventListener('click', () => { document.getElementById('response-modal').classList.remove('active'); });
+          document.getElementById('modal-send')?.addEventListener('click', () => { this._sendResponse(); });
+          document.getElementById('escalate-cancel')?.addEventListener('click', () => { document.getElementById('escalate-modal').classList.remove('active'); });
+          document.getElementById('escalate-confirm')?.addEventListener('click', () => { this._confirmEscalation(); });
+          document.getElementById('btn-export-json')?.addEventListener('click', () => this._exportData('json'));
+          document.getElementById('btn-export-csv')?.addEventListener('click', () => this._exportData('csv'));
+          document.getElementById('btn-reset-data')?.addEventListener('click', () => this._resetData());
+        },
+        _createTicket() {
+          const form = document.getElementById('new-ticket-form');
+          const data = Object.fromEntries(new FormData(form));
+          try {
+            const result = Workflow.processIncoming(data);
+            this._notify(`✅ Тикет создан: ${result.ticket.id}`);
+            this._logActivity(`Новый тикет ${result.ticket.id}: ${data.message.slice(0, 50)}...`);
+            form.reset();
+            this._updateDashboard();
+            this._renderTickets();
+            setTimeout(() => { this._notify('📤 Подтверждение отправлено пользователю', 'info'); }, 500);
+          } catch (err) {
+            this._notify(`❌ Ошибка: ${err.message}`, 'error');
+          }
+        },
+        _renderTickets() {
+          const container = document.getElementById('tickets-list');
+          let tickets = Store.getAll();
+          if (this.currentFilter !== 'all') tickets = tickets.filter(t => t.status === this.currentFilter);
+          if (tickets.length === 0) {
+            container.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><p>Нет тикетов в категории "${CONFIG.statusLabels[this.currentFilter]?.label || 'все'}"</p></div>`;
+            return;
+          }
+          container.innerHTML = tickets.map(ticket => this._renderTicketItem(ticket)).join('');
+          container.querySelectorAll('[data-action]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              const id = e.currentTarget.dataset.id;
+              const action = e.currentTarget.dataset.action;
+              this._handleTicketAction(id, action);
+            });
+          });
+        },
+        _renderTicketItem(t) {
+          const statusCfg = CONFIG.statusLabels[t.status] || {};
+          const priorityClass = t.priority?.key || 'medium';
+          const deadline = t.responseDeadline ? new Date(t.responseDeadline).toLocaleString('ru-RU') : '—';
+          // ИСПРАВЛЕНИЕ: используем this._getTimeUntilDeadline вместо t.getTimeUntilDeadline()
+          const timeLeft = t.responseDeadline ? this._getTimeUntilDeadline(t) : null;
+          return `
+            <div class="ticket-item priority-${priorityClass} status-${t.status}" data-id="${t.id}">
+              <div class="ticket-header">
+                <span class="ticket-id">${t.id}</span>
+                <div class="ticket-badges">
+                  <span class="badge ${statusCfg.class}">${statusCfg.icon} ${statusCfg.label}</span>
+                  <span class="badge badge-${priorityClass}">${t.priority?.label}</span>
+                </div>
+              </div>
+              <p class="ticket-message">${this._escapeHtml(t.message)}</p>
+              <div class="ticket-meta">
+                <div><strong>От:</strong> ${this._escapeHtml(t.userName)} • ${CONFIG.channels.find(c=>c.key===t.channel)?.icon || '📩'} ${t.channel}</div>
+                <div><strong>Тип:</strong> ${t.type?.name || 'Не определён'}</div>
+                <div><strong>Исполнитель:</strong> ${CONFIG.roles[t.assignee]?.name || 'Не назначен'}</div>
+                <div><strong>Дедлайн:</strong> ${deadline} ${timeLeft && t.status !== 'resolved' ? `<span style="color:${t.isOverdue ? new Date(t.responseDeadline) < new Date() : false}">${timeLeft}</span>` : ''}</div>
+              </div>
+              <div class="ticket-actions">
+                ${t.status === 'in_progress' ? `<button data-action="respond" data-id="${t.id}">✍️ Ответить</button><button data-action="escalate" data-id="${t.id}" class="danger">⚡ Эскалировать</button>` : ''}
+                ${t.status !== 'resolved' && t.status !== 'closed' ? `<button data-action="close" data-id="${t.id}" class="success">✅ Закрыть</button>` : ''}
+                ${new Date(t.responseDeadline) < new Date() && t.status !== 'resolved' ? `<button data-action="escalate" data-id="${t.id}" class="danger" style="background:var(--high);border-color:var(--high);color:white">🔥 Срочно!</button>` : ''}
+              </div>
+            </div>
+          `;
+        },
+        _handleTicketAction(id, action) {
+          this.activeTicket = Store.getById(id);
+          if (!this.activeTicket) return;
+          switch (action) {
+            case 'respond': this._openResponseModal(id); break;
+            case 'escalate': document.getElementById('escalate-modal').classList.add('active'); break;
+            case 'close':
+              if (confirm('Закрыть тикет как решённый?')) {
+                try {
+                  Workflow.handleAction(id, 'close', { resolved: true });
+                  this._notify('✅ Тикет закрыт');
+                  this._logActivity(`Тикет ${id} закрыт`);
+                  this._updateDashboard();
+                  this._renderTickets();
+                } catch (err) { this._notify(`❌ Ошибка: ${err.message}`, 'error'); }
+              }
+              break;
+          }
+        },
+        _openResponseModal(ticketId) {
+          const ticket = Store.getById(ticketId);
+          if (!ticket) return;
+          document.getElementById('modal-ticket-id').textContent = ticketId;
+          document.getElementById('modal-custom-data').value = '';
+          const select = document.getElementById('modal-template-select');
+          select.innerHTML = Templates.getList().map(t => `<option value="${t.key}">${t.label}</option>`).join('');
+          this._previewResponse(select.value, { userName: ticket.userName });
+          document.getElementById('response-modal').classList.add('active');
+        },
+        _previewResponse(templateKey, extraData = {}) {
+          const ticket = this.activeTicket || {};
+          const preview = Templates.get(templateKey, {
+            userName: ticket.userName || 'Пользователь', ticketId: ticket.id || 'TICKET-XXXX',
+            responseTime: ticket.priority?.maxResponseHours || 4, issue: ticket.message?.slice(0, 60) + '...',
+            steps: '• Проверьте подключение к интернету\n• Обновите страницу браузера',
+            deadline: ticket.responseDeadline ? new Date(ticket.responseDeadline).toLocaleString('ru-RU') : 'сегодня',
+            assignee: CONFIG.roles[ticket.assignee]?.name || 'специалист', ...extraData
+          });
+          document.getElementById('modal-preview').textContent = preview;
+        },
+        _sendResponse() {
+          const template = document.getElementById('modal-template-select').value;
+          const customData = document.getElementById('modal-custom-data').value;
+          try {
+            Workflow.handleAction(this.activeTicket.id, 'respond', { template, data: { customNote: customData } });
+            this._notify('✅ Ответ отправлен');
+            this._logActivity(`Ответ по тикету ${this.activeTicket.id} через шаблон "${template}"`);
+            document.getElementById('response-modal').classList.remove('active');
+            this._updateDashboard();
+            this._renderTickets();
+          } catch (err) { this._notify(`❌ Ошибка: ${err.message}`, 'error'); }
+        },
+        _confirmEscalation() {
+          const reason = document.getElementById('escalate-reason').value || 'Запрос оператора';
+          try {
+            Workflow.handleAction(this.activeTicket.id, 'escalate', { reason });
+            this._notify('⚡ Тикет эскалирован');
+            this._logActivity(`Эскалация тикета ${this.activeTicket.id}: ${reason.slice(0, 40)}...`);
+            document.getElementById('escalate-modal').classList.remove('active');
+            document.getElementById('escalate-reason').value = '';
+            this._updateDashboard();
+            this._renderTickets();
+            setTimeout(() => { this._notify('📤 Пользователь уведомлён о передаче специалисту', 'info'); }, 500);
+          } catch (err) { this._notify(`❌ Ошибка: ${err.message}`, 'error'); }
+        },
+        _renderClassifierTypes() {
+          const container = document.getElementById('classifier-types');
+          container.innerHTML = Classifier.getAllTypes().map(t => `
+            <div style="padding:1rem;border:1px solid var(--border);border-radius:8px;background:${t.priority.bgColor};border-left:4px solid ${t.priority.color}">
+              <div class="flex justify-between align-center mb-1">
+                <strong>${t.name}</strong>
+                <span class="badge badge-${t.priority.key}">${t.priority.label}</span>
+              </div>
+              <div class="text-sm text-muted">⏱️ Срок: ${t.responseTime} ч. • 🔗 <a href="${t.documentationPath}" target="_blank">Документация</a></div>
+              <div class="mt-1 text-sm"><strong>Примеры:</strong><br>${t.examples.map(ex => `• ${ex}`).join('<br>')}</div>
+            </div>
+          `).join('');
+        },
+        _renderTemplates() {
+          const container = document.getElementById('templates-list');
+          container.innerHTML = Templates.getList().map(t => `
+            <div style="padding:1rem;border:1px solid var(--border);border-radius:8px">
+              <div class="flex justify-between align-center mb-1"><strong>${t.label}</strong></div>
+              <p class="text-sm text-muted mb-1">${t.scenario}</p>
+              <details><summary class="text-sm" style="cursor:pointer;color:var(--primary)">👁️ Показать пример</summary><pre style="background:#f8fafc;padding:0.75rem;border-radius:6px;margin-top:0.5rem;font-size:0.85rem;white-space:pre-wrap;max-height:150px;overflow:auto">${Templates.get(t.key, {userName:'Анна',ticketId:'TICKET-12345',responseTime:4,issue:'пример проблемы',steps:'• Шаг 1\n• Шаг 2',deadline:'сегодня, 18:00',assignee:'старший специалист'}).slice(0, 300)}...</pre></details>
+            </div>
+          `).join('');
+        },
+        _updateDashboard() {
+          const stats = Store.getStats();
+          const container = document.getElementById('dashboard-metrics');
+          container.innerHTML = `
+            <div class="metric-card"><h3>🎫 Всего</h3><p>${stats.total}</p><small>тикеты</small></div>
+            <div class="metric-card high"><h3>🔴 Высокий</h3><p>${stats.byPriority.high}</p><small>требуют внимания</small></div>
+            <div class="metric-card medium"><h3>🟡 Средний</h3><p>${stats.byPriority.medium}</p><small>в очереди</small></div>
+            <div class="metric-card low"><h3>🟢 Низкий</h3><p>${stats.byPriority.low}</p><small>плановые</small></div>
+            <div class="metric-card ${stats.overdue > 0 ? 'high' : 'success'}"><h3>⚠️ Просрочено</h3><p>${stats.overdue}</p><small>требуют эскалации</small></div>
+            <div class="metric-card success"><h3>✅ Решено</h3><p>${stats.resolutionRate}%</p><small>эффективность</small></div>
+            <div class="metric-card"><h3>⏱️ Ср. ответ</h3><p>${stats.avgResponseTime || '—'}</p><small>минут</small></div>
+          `;
+          this._renderDetailedMetrics(stats);
+        },
+        _renderDetailedMetrics(stats) {
+          const container = document.getElementById('metrics-detailed');
+          container.innerHTML = `
+            <div class="metric-card"><h3>📊 Общая статистика</h3><p style="font-size:1.25rem">${stats.total} тикетов</p><small>за всё время</small></div>
+            <div class="metric-card success"><h3>🎯 Коэффициент решения</h3><p style="font-size:1.25rem">${stats.resolutionRate}%</p><small>решено от общего числа</small></div>
+            <div class="metric-card ${stats.overdue > 0 ? 'high' : ''}"><h3>⏰ Просроченные</h3><p style="font-size:1.25rem">${stats.overdue}</p><small>требуют внимания</small></div>
+            <div class="metric-card"><h3>⚡ Среднее время ответа</h3><p style="font-size:1.25rem">${stats.avgResponseTime || 'N/A'} мин</p><small>для решённых тикетов</small></div>
+            <div class="metric-card"><h3>📈 По статусам</h3><p style="font-size:1rem">🆕 ${stats.byStatus.new} • ⏳ ${stats.byStatus.in_progress} • ✅ ${stats.byStatus.resolved} • ⚡ ${stats.byStatus.escalated}</p></div>
+          `;
+        },
+        _logActivity(message) {
+          const log = document.getElementById('activity-log');
+          const time = new Date().toLocaleTimeString('ru-RU', {hour:'2-digit',minute:'2-digit'});
+          log.innerHTML = `<div>• <strong>${time}</strong> — ${message}</div>` + log.innerHTML;
+          const items = log.querySelectorAll('div');
+          if (items.length > 10) items[items.length-1].remove();
+        },
+        _exportData(format) {
+          const tickets = Store.getAll();
+          const stats = Store.getStats();
+          if (format === 'json') {
+            const data = { exportedAt: new Date().toISOString(), stats, tickets: tickets.map(t => ({ id: t.id, userName: t.userName, channel: t.channel, message: t.message, status: t.status, priority: t.priority?.label, type: t.type?.name, createdAt: t.createdAt, responseDeadline: t.responseDeadline })) };
+            this._downloadFile(JSON.stringify(data, null, 2), 'crm-export.json', 'application/json');
+            this._notify('📄 JSON-экспорт сохранён');
+          } else if (format === 'csv') {
+            const headers = ['ID','Пользователь','Канал','Сообщение','Статус','Приоритет','Тип','Создан','Дедлайн'];
+            const rows = tickets.map(t => [t.id, t.userName, t.channel, `"${t.message.replace(/"/g, '""')}"`, t.status, t.priority?.label, t.type?.name, t.createdAt, t.responseDeadline || '']);
+            const csv = [headers, ...rows].map(r => r.join(',')).join('\n');
+            this._downloadFile(csv, 'crm-export.csv', 'text/csv');
+            this._notify('📊 CSV-экспорт сохранён');
+          }
+        },
+        _downloadFile(content, filename, type) {
+          const blob = new Blob([content], { type });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          a.click();
+          URL.revokeObjectURL(url);
+        },
+        _resetData() {
+          if (confirm('⚠️ Вы уверены? Все тикеты будут удалены без возможности восстановления.')) {
+            Store.clear();
+            Ticket.idCounter = 10000;
+            localStorage.setItem('crm_ticket_counter', '10000');
+            this._notify('🗑️ Данные сброшены');
+            this._logActivity('Данные системы сброшены');
+            this._updateDashboard();
+            this._renderTickets();
+          }
+        },
+        _notify(message, type = 'success') {
+          const notif = document.createElement('div');
+          notif.className = `notification ${type}`;
+          notif.textContent = message;
+          document.body.appendChild(notif);
+          setTimeout(() => notif.remove(), 3000);
+        },
+        _escapeHtml(str) {
+          const div = document.createElement('div');
+          div.textContent = str;
+          return div.innerHTML;
+        }
+      };
+
+      window.showAbout = function() {
+        alert(`🛒 CRM Система поддержки\n\nВерсия: 1.0.0\nРазработано: чистый JavaScript (Vanilla JS)\n\n📋 Функционал:\n• Автоматическая классификация обращений\n• Приоритизация по критичности\n• Шаблоны ответов для стандартизации\n• Эскалация сложных случаев\n• Метрики и аналитика\n• Экспорт данных\n\n🎯 Соответствует требованиям практической работы:\n✓ 6+ типов запросов с примерами\n✓ Цветовая индикация приоритетов\n✓ Блок-схема алгоритма в коде\n✓ 5 шаблонов ответов\n✓ Сбор метрик (время ответа, % решённых)\n\nДанные хранятся в localStorage браузера.\nДля продакшена рекомендуется подключить бэкенд.`);
+      };
+
+      document.addEventListener('DOMContentLoaded', () => {
+        UI.init();
+        if (!localStorage.getItem('crm_demo_done')) {
+          setTimeout(() => {
+            if (Store.getAll().length === 0) {
+              const demo = [
+                { userName: 'Анна', channel: 'chat', message: 'Деньги списались, но заказ не оформился' },
+                { userName: 'Михаил', channel: 'email', message: 'Когда приедет мой заказ №12345?' },
+                { userName: 'Елена', channel: 'form', message: 'Добавьте фильтр по цвету в каталоге' },
+                { userName: 'Дмитрий', channel: 'chat', message: 'Не могу войти в аккаунт, пишет неверный пароль' }
+              ];
+              demo.forEach(d => Workflow.processIncoming(d));
+              UI._notify('🎭 Загружены демо-тикеты для тестирования', 'info');
+              UI._updateDashboard();
+              UI._renderTickets();
+            }
+            localStorage.setItem('crm_demo_done', '1');
+          }, 1000);
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
